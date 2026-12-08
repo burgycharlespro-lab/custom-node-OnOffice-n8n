@@ -1,0 +1,28 @@
+{
+  "name": "custom-node-onoffice-n8n",
+  "version": "1.0.0",
+  "description": "Nœud n8n privé pour l'API onOffice : signe chaque requête (HMAC v2) avec un jeton et un secret rangés dans un credential chiffré.",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/OnOfficeSigneApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/OnOfficeAppelSigne/OnOfficeAppelSigne.node.js"
+    ]
+  },
+  "devDependencies": {
+    "n8n-workflow": "2.48.4",
+    "typescript": "~5.9.0",
+    "@types/node": "^24.0.0"
+  }
+}
